@@ -150,3 +150,23 @@ class TestDecorators:
             @auxiliary_state_provider
             def provide(ctx) -> bool:
                 return True
+
+
+class TestNoSharedMutableDefaults:
+    # Regression tests for 1.0.1: default arguments used to be shared
+    # mutable `{}`/`[]` objects, leaking state between instances.
+    def test_definition_configuration_not_shared(self):
+        from hybrid_automaton.definition import _Definition
+
+        a = _Definition(name="a", version="1", states=[State(name="A", initial=True)])
+        b = _Definition(name="b", version="1", states=[State(name="B", initial=True)])
+        a._configuration["leak"] = True
+        assert "leak" not in b._configuration
+
+    def test_context_defaults_are_empty_and_independent(self):
+        c1 = _dummy_context()
+        c2 = _dummy_context()
+        assert c1.auxiliary_states == {}
+        assert c1.control_input_states == {}
+        c1.auxiliary_states["leak"] = object()
+        assert "leak" not in c2.auxiliary_states

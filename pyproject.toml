@@ -28,8 +28,6 @@ classifiers = [
 dependencies = [
   "numpy>=1.24,<3",
   "matplotlib",
-  "pyyaml",
-  "lark",
 ]
 
 [project.optional-dependencies]
