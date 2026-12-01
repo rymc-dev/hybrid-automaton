@@ -13,8 +13,8 @@ class Automaton:
     """
     Automaton is a class for modelling of a hybrid automaton,
     this class provides a framework for initialization of automaton
-    utilizing a new DSL language for definition of mathmatical automaton
-    programmatically I call AMDL (Automaton Model Definition Language)
+    utilizing a new DSL language for definition of mathematical automaton
+    programmatically I call AMDL (Automaton Modeling and Description Language)
 
     args:
         name: str
@@ -52,7 +52,7 @@ class Automaton:
         name: str,
         version: str,
         states: List[State],
-        configuration: Dict = {},
+        configuration: Optional[Dict] = None,
         on_entry: Optional[Callable] = None, 
         on_exit: Optional[Callable] = None,
         integration_function: Optional[Callable] = None
@@ -89,8 +89,8 @@ class Automaton:
         self,
         *,
         initial_continuous_state: Optional[_Runtime.Context.ContinuousState] = None,
-        initial_auxiliary_states: Optional[List[_Runtime.Context.AuxiliaryState]] = [],
-        initial_control_input_states: Optional[List[_Runtime.Context.ControlInput]] = [],
+        initial_auxiliary_states: Optional[List[_Runtime.Context.AuxiliaryState]] = None,
+        initial_control_input_states: Optional[List[_Runtime.Context.ControlInput]] = None,
         enable_real_time_mode: bool = False,
         enable_self_integration: bool = True,
         delta_time: float = 0.01,
@@ -215,5 +215,5 @@ class Automaton:
         return repr(self._definition)
 
     def __str__(self): 
-        """user friendly represnetaiton of instance"""
+        """user friendly representation of instance"""
         return str(self._definition)

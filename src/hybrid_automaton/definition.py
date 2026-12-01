@@ -485,7 +485,7 @@ class _Definition:
         name: str, 
         version: str,
         states: List[State], 
-        configuration: Dict[str, Any] = {},
+        configuration: Optional[Dict[str, Any]] = None,
         on_entry: Optional[Callable] = None, 
         on_exit: Optional[Callable] = None
     ): 
@@ -500,7 +500,7 @@ class _Definition:
         if cnt_init > 1 or cnt_init == 0: 
             raise ValueError(f"invalid HybridAutomaton initialization, need 1 initial state, got {cnt_init}")
         
-        self._configuration = configuration
+        self._configuration = configuration if configuration is not None else {}
         self.state_t0 = self.states[init_idx[0]]
 
         self._on_entry = on_entry

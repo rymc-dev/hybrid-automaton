@@ -748,8 +748,8 @@ f"""# ------------------------------------------------------------
             self,
             initial_state,
             initial_continuous_state: ContinuousState = None,
-            initial_auxiliary_states: Optional[List[AuxiliaryState]] = [],
-            initial_control_input_states: Optional[List[ControlInput]] = [],
+            initial_auxiliary_states: Optional[List[AuxiliaryState]] = None,
+            initial_control_input_states: Optional[List[ControlInput]] = None,
             delta_time: float = 0.001,
             real_time_mode: bool = False,
             configuration: Optional[Dict[str, Any]] = None,
@@ -763,15 +763,15 @@ f"""# ------------------------------------------------------------
             
             self.auxiliary_states: Dict[str, _Runtime.Context.AuxiliaryState] = {
                 state.name: state 
-                for state in initial_auxiliary_states 
+                for state in (initial_auxiliary_states or [])
             }
             
             self.control_input_states: Dict[str, _Runtime.Context.ControlInput] = {
                 state.name: state 
-                for state in initial_control_input_states
+                for state in (initial_control_input_states or [])
             }
             
-            self.configuration: Dict[str, Any] = (configuration or {}) | {
+            self.configuration: Dict[str, Any] = {**(configuration or {}),
                 "should_integrate": should_integrate
             }
             
@@ -1320,7 +1320,7 @@ f"""# ------------------------------------------------------------
                     await run_context.clock.sleep_for_dt()
                 else:
                     run_context.clock.step_dt()
-                    await asyncio.sleep(0.001)
+                    await asyncio.sleep(0)  # yield to other tasks without throttling offline simulation
 
         except asyncio.CancelledError:
             logger.WARNING("Cancelled", "Run cancelled externally")
@@ -1365,8 +1365,8 @@ f"""# ------------------------------------------------------------
         self,
         *,
         initial_continuous_state: Optional[Context.ContinuousState] = None,
-        initial_auxiliary_states: Optional[List[Context.AuxiliaryState]] = [],
-        initial_control_input_states: Optional[List[Context.ControlInput]] = [],
+        initial_auxiliary_states: Optional[List[Context.AuxiliaryState]] = None,
+        initial_control_input_states: Optional[List[Context.ControlInput]] = None,
         enable_real_time_mode: Optional[bool] = False,
         enable_self_integration: Optional[bool] = True,
         delta_time: Optional[float] = 0.01,
